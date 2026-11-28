@@ -27,7 +27,7 @@ SLUGS = ['payments', 'checkout-guard', 'fraud-prevention', 'business-credit', 'q
 
 # Free plugins accepted into the WordPress.org directory (slug list, filled in
 # as reviews come back). Until then the free plugin downloads from here.
-WPORG_LISTED: list[str] = ['geo-block', 'quotations', 'payments']  # geo-block 2026-11-04; quotations 2026-11-11; payments 2026-11-17 (0.1.3, r3806548)
+WPORG_LISTED: list[str] = ['geo-block', 'quotations', 'payments', 'business-credit']  # geo-block 2026-11-04; quotations 2026-11-11; payments 2026-11-17 (0.1.3, r3806548); business-credit 2026-11-28 (0.1.5, r3831160)
 
 
 def parse_readme(path: Path) -> dict:
