@@ -397,8 +397,9 @@ def install_box(p: dict) -> str:
                  f'Download free plugin (v{p["fver"]})</a>'))
     tabs.append(('Pro add-on',
                  f'<p>Upload <code>hulo-{slug}-pro-{p["pver"]}.zip</code> the same way (Plugins → Add New → Upload Plugin) '
-                 'with the free plugin active. The 14 days start automatically, and Pro updates itself from '
-                 'WordPress\'s Plugins screen.</p>'
+                 'with the free plugin active. The 14 days start automatically. With a licence key, or during the '
+                 'evaluation, Pro\'s updates and security notices arrive on WordPress\'s Plugins screen through the '
+                 'HULO licence server. The code is free software under the GPL either way.</p>'
                  f'<a href="{pro_zip_url(p)}" class="btn btn-secondary" download>Download Pro (v{p["pver"]})</a>'))
     panels = ''.join(f'<div data-tab="{label}"><p class="hu-tab-h">{label}</p>{inner}</div>' for label, inner in tabs)
     return ('<div class="pf-install hu-install" data-tabs data-tabs-label="Ways to install">'
@@ -686,6 +687,37 @@ def pro_stub(p: dict) -> str:
 
 ART_FILES = ('icon-128x128.png', 'icon-256x256.png', 'banner-772x250.png', 'banner-1544x500.png')
 
+# Pro add-ons up to licence library 1.3.0 read the PUBLIC manifest at
+# /wordpress-plugins/<slug>-pro/update.json. From library 1.4.0 updates and
+# security notices come from the HULO licence server, only with a valid key or
+# an active evaluation (POST /licence/updates/check; signed 15-minute download
+# links; release store filled by hulo-woo-plugins/tools/publish-release.sh).
+# The public manifest therefore stays FROZEN at the first 1.4.0 release of each
+# add-on: old installs migrate to the authenticated updater once, and later
+# versions are never announced publicly. The frozen manifests live in
+# wordpress-legacy/<slug>-pro/update.json; do not bump these versions.
+LEGACY_PRO_MANIFEST_VERSION = {
+    'business-credit': '0.1.8', 'checkout-guard': '0.1.6', 'email-tracking': '0.1.6',
+    'fraud-prevention': '0.1.8', 'geo-block': '0.1.5', 'payments': '0.2.4',
+    'quotations': '0.2.4', 'review-requests': '0.1.6', 'visitor-analytics': '0.1.7',
+}
+LEGACY_DIR = HERE / 'wordpress-legacy'
+RELEASE_STORE = Path('/var/lib/hulo-releases/wordpress')
+
+
+def legacy_pro_files(slug: str) -> tuple[Path, Path]:
+    """The frozen public manifest of a Pro add-on and the zip it names."""
+    name = f'{slug}-pro'
+    ver = LEGACY_PRO_MANIFEST_VERSION[slug]
+    man = LEGACY_DIR / name / 'update.json'
+    if json.loads(man.read_text())['version'] != ver:
+        raise SystemExit(f'{man} is not version {ver}')
+    for d in (WOO / 'dist' / name, RELEASE_STORE / name):
+        z = d / f'hulo-{name}-{ver}.zip'
+        if z.exists():
+            return man, z
+    raise SystemExit(f'missing hulo-{name}-{ver}.zip for the frozen public manifest')
+
 
 def main():
     if OUT.exists():
@@ -709,8 +741,13 @@ def main():
         dp = OUT / (p['slug'] + '-pro')
         dp.mkdir()
         (dp / 'index.html').write_text(pro_stub(p), encoding='utf-8')
+        # The Download Pro button serves the latest zip (it is how evaluations
+        # start, and the code is GPL); the public manifest stays frozen.
         shutil.copy2(p['pzip'], dp / p['pzip'].name)
-        write_manifest(p['pman'], dp / 'update.json', p['pv'])
+        lman, lzip = legacy_pro_files(p['slug'])
+        if lzip.name != p['pzip'].name:
+            shutil.copy2(lzip, dp / lzip.name)
+        write_manifest(lman, dp / 'update.json', fingerprint(lzip))
         # The Pro add-on's update screens show the icons and banners next to
         # its update.json (lib/hulo-licence Client::art()): the free plugin's art.
         art = WOO / 'plugins' / f'hulo-{p["slug"]}' / '.wordpress-org'
