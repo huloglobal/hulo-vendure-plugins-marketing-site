@@ -377,7 +377,7 @@ def ccy_picker_html(select_id: str, mobile: bool = False) -> str:
 # page's feature list and endpoint table at render time so they stay in
 # one place.
 COMMON_FEATURES = [
-    ('MySQL, MariaDB & PostgreSQL', 'The plugin follows whatever database your Vendure `dbConnectionOptions` use — no configuration. Verified against PostgreSQL 17; MySQL/MariaDB installs are unchanged.'),
+    ('MySQL 8, MariaDB & PostgreSQL', 'The plugin follows whatever database your Vendure `dbConnectionOptions` use — no configuration. The current release passes its full end-to-end suite on MySQL 8.4, MariaDB 12 and PostgreSQL 17, both as a fresh install and as an upgrade from earlier releases.'),
     ('Buy & activate from the admin', 'The 14-day evaluation starts by itself, with no card. Subscribe or buy lifetime from the plugin\'s admin page — checkout opens in a new tab and the key installs itself within a minute, renewals included. The same card shows your plan, first-charge date and a Manage billing link to the Stripe portal (update card, cancel, switch plan). Already have a key? Paste it into the same banner. No `.env` edit, no redeploy; environment keys still take precedence for infrastructure-as-code setups.'),
     ('Weekly report, set-up checklist & dashboard widget', 'With a licence (or during the first 14 days), every Monday the plugin emails whoever runs the store a short report of what it did that week — real numbers from your own database, week-over-week, with the next set-up step to take — and the plugin page opens with a set-up checklist that hides itself once everything is done. Change the recipient, send a test or switch the report off from the plugin\'s Settings tab (needs the host\'s `SMTP_*` settings). If the licence lapses, the report stops and the checklist is hidden; their settings are kept. The dashboard widget (Dashboard → Add widget) is free and shows the plugin\'s recent numbers.'),
     ('One-click in-app updates and security notices', 'With a licence key or during the 14-day evaluation: when a new version ships, an update banner shows current → latest with a What\'s-new link to the changelog. "Update now" installs the registry-verified release via your project\'s own package manager (yarn/npm/pnpm auto-detected) and gracefully restarts under pm2/systemd, and a security banner names any HULO security advisory that affects your version. Disable the updater with `HULO_SELF_UPDATE=off`. The packages stay on the public npm registry, so you can always install any version yourself.'),
@@ -1243,7 +1243,7 @@ PLUGINS = [
             ('Routing, rules and surcharges', 'Provider order per channel and an eligibility checker (amount band, currencies, countries, customer groups, signed-in only) for any payment method, free; with a licence, fallback to the next provider after a decline and optional per-provider surcharges.'),
             ('Rate limits', 'Per-IP limits on the public routes: the hosted page, its actions, webhooks and CSP reports.'),
             ('One ledger, one dashboard', 'Authorisations, captures, refunds, disputes, failures, renewals and pay-links by provider and day, success rate, subscriptions and settings under Sales → Payments. Light and dark themes.'),
-            ('No SDKs, PostgreSQL ready', 'Each provider is a handful of REST calls on the platform fetch; tables are created on boot on MySQL, MariaDB and PostgreSQL.'),
+            ('No SDKs, PostgreSQL ready', 'Each provider is a handful of REST calls on the platform fetch; tables are created on boot on MySQL 8, MariaDB and PostgreSQL.'),
         ],
         'endpoints': [
             ('GET',  '/hulo-payments/pay/:token',        'Public: the hosted checkout page for one order'),
@@ -2529,7 +2529,7 @@ def index_page():
         ('Drop-in install (one yarn add)', same('yes')),
         ('Channel-aware', same('yes')),
         ('Admin UI included', same('yes')),
-        ('MySQL / MariaDB / PostgreSQL', same('yes')),
+        ('MySQL 8 / MariaDB / PostgreSQL', same('yes')),
         ('Licence activation in the admin', same('yes')),
         ('One-click in-app updates', same('yes')),
         # Counted in each package's source (2026-11-13, the parity-wave versions): its entities and the
@@ -2795,7 +2795,7 @@ compileUiExtensions({{
         ('Does it work without a key?',
          'Yes. Every install runs with <strong>all premium features on for its first 14 days</strong> — no card, no licence key, nothing to configure — so you can judge it on your real traffic. After that it keeps working in the free tier. To keep them, click <strong>Subscribe</strong> on the plugin\'s admin page: the first charge is taken when the 14 days end (or 49 hours after checkout, if that is later), you can cancel any time before then, and the licence installs itself.'),
         ('Which databases are supported?',
-         'MySQL, MariaDB and PostgreSQL (verified against PostgreSQL 17). The plugin follows your Vendure <code class="font-mono text-sm bg-ink-100 px-1 py-0.5 rounded">dbConnectionOptions</code> automatically — there is nothing to configure.'),
+         'MySQL 8, MariaDB and PostgreSQL. The current release passes its full end-to-end suite on MySQL 8.4, MariaDB 12 and PostgreSQL 17, both as a fresh install and as an upgrade from earlier releases. The plugin follows your Vendure <code class="font-mono text-sm bg-ink-100 px-1 py-0.5 rounded">dbConnectionOptions</code> automatically — there is nothing to configure.'),
         ('How do updates work?',
          f'With a licence key, or during the 14-day evaluation, the plugin asks our licence server daily whether a newer version or a security fix is out. When one is, the admin dashboard shows an update banner (and a security banner naming the advisory) with a What\'s-new link to the <a class="underline underline-offset-2" href="/vendure-plugins/{p["slug"]}/changelog/">changelog</a> and an "Update now" button that installs the registry-verified release via your own package manager and gracefully restarts under your process supervisor. Prefer manual control? Copy the install command instead, or set <code class="font-mono text-sm bg-ink-100 px-1 py-0.5 rounded">HULO_SELF_UPDATE=off</code>. Without a key the notices are off, but the package stays on the public npm registry and its source on GitHub: install or build any version yourself.'),
         # Owner sign-off: privacy copy (the same facts as the index FAQ
@@ -2829,7 +2829,7 @@ compileUiExtensions({{
     if peer:
         proof_items.append(f'<span class="vp-proof-item">Vendure {html.escape(peer)}'
                            + (f', verified on {html.escape(VERIFIED_VENDURE)}' if VERIFIED_VENDURE else '') + '</span>')
-    proof_items.append('<span class="vp-proof-item">MySQL · MariaDB · PostgreSQL</span>')
+    proof_items.append('<span class="vp-proof-item">MySQL 8 · MariaDB · PostgreSQL</span>')
     repo = public_repo(p['pkg'])
     proof_items.append(f'<a href="{repo}" class="vp-proof-item">AGPL-3.0 source + paid licence key</a>' if repo
                        else '<span class="vp-proof-item">AGPL-3.0 + paid licence key</span>')

@@ -1013,7 +1013,7 @@ plugins: [
     licenceKey: process.env.HULO_LICENCE_KEY_QUOTATIONS,  // optional — or activate in the admin
   }),
 ]</code></pre>
-<p>Add <code>QuotationsPlugin.uiExtensions</code> to your admin-ui <code>compileUiExtensions</code> extensions list and rebuild the admin. Tables are created automatically on boot (MySQL, MariaDB and PostgreSQL).</p>
+<p>Add <code>QuotationsPlugin.uiExtensions</code> to your admin-ui <code>compileUiExtensions</code> extensions list and rebuild the admin. Tables are created automatically on boot (MySQL 8, MariaDB and PostgreSQL).</p>
 <p>Emails send via SMTP from <code>SMTP_SERVER / SMTP_PORT / SMTP_USER / SMTP_PASSWORD / SMTP_FROM</code>, or pass <code>smtp</code> in <code>init()</code>.</p>
 <p>In the admin <em>Quotations → Settings</em>, set your business name, logo URL, accent colour, notification address, numbering prefix, default validity/VAT/terms, and the chaser/expiry-reminder cadence — per channel.</p>
 '''),
