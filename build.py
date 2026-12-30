@@ -517,6 +517,7 @@ TIERS = {
     ], [
         'Converting an accepted quote to a draft order from the admin',
         'Templates and follow-up sequences',
+        'A last-chance price shortly before a quote expires',
         'Discount approval',
         'Webhooks, Slack and Microsoft Teams included',
         'Sales reports with CSV',
@@ -827,6 +828,7 @@ PLUGINS = [
             ('Manufacturer part numbers instead of SKUs', 'Keep your own stock codes private: point the plugin at a product-variant custom field and customers see the manufacturer\'s part number ("Part no.") on the quote page, PDF, e-mails and "My quotes". Lines without one can show no code at all, so an internal SKU never reaches a customer. Staff see both and can type a part number on any line. Free.'),
             ('Viewed / accepted / declined tracking', 'The first open flips the quote to viewed with a timestamp. Every event — created, sent, viewed, chased, accepted, declined, expired, converted — is in the per-quote activity log.'),
             ('Automatic follow-ups', 'One chaser for unopened quotes after N days, an expires-soon reminder before the validity date, and automatic expiry after it — all on the free tier. All per-channel configurable, all logged, none sent twice. With a licence, follow-up sequences add more steps.'),
+            ('Last-chance price before expiry', 'With a licence, switch it on per channel: a set number of days before a sent quote expires (default 3), a percentage comes off its price (default 5%) and the customer gets one e-mail saying what it costs if they accept by the expiry date. The quote page and PDF show the new price beside the old one, and accepting converts at the reduced total exactly. Once per quote, never stacked on a revision, held back when discount approval would need it, and the price goes back if the e-mail cannot be sent.'),
             ('Convert to order at the quoted price', 'With a licence, accepted quotes become Vendure draft orders from the admin: catalogue lines are added as real order lines and a single "Quotation pricing" surcharge reconciles any difference — the draft total equals the quote total exactly.'),
             ('Get paid on acceptance', 'With HULO Payments for Vendure (or your own provider), an accepted quote can be paid online: switch on Pay link on acceptance, or create a pay link on the quote, and the quote is marked paid when the order\'s settled payments cover the quoted total. Acceptance is bound to the version the customer saw: if the quote was edited after they opened it, the acceptance is refused and the page shows the current version.'),
             ('PDF, staff preview and "My quotes"', 'A PDF of every quote, a staff preview of the customer page, and a "My quotes" list for signed-in customers.'),
